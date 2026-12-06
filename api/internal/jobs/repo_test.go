@@ -7,6 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 // fakeQuerier records the SQL + args of the last Query call and returns an
@@ -39,6 +40,7 @@ func (*emptyRows) Scan(...any) error                            { return nil }
 func (*emptyRows) Values() ([]any, error)                       { return nil, nil }
 func (*emptyRows) RawValues() [][]byte                          { return nil }
 func (*emptyRows) Conn() *pgx.Conn                              { return nil }
+func (*emptyRows) TypeMap() *pgtype.Map                         { return nil }
 
 func TestList_ArgIndexing(t *testing.T) {
 	tests := []struct {
