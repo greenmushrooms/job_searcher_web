@@ -27,6 +27,11 @@
       {{- if .UpdatedAt }}<span class="meta-item"><b>saved</b> {{ .UpdatedAt }}</span>{{ end }}
     </div>
     {{- end }}
+    <div class="cl-placeholders"{{ if not .Placeholders }} hidden{{ end }}>
+      ⚠️ <b>Fill in the [bracketed] parts before sending.</b> The AI leaves these for things only you know.
+      PDF and Copy unlock once none are left:
+      <span class="cl-ph-list">{{ range $i, $p := .Placeholders }}{{ if $i }}, {{ end }}<code>{{ $p }}</code>{{ end }}</span>
+    </div>
     <textarea name="body" class="cover-md" rows="18" spellcheck="true">{{ .Body }}</textarea>
     <div class="cl-actions">
       <button type="button" class="draft-finalize"
@@ -35,10 +40,10 @@
       {{- /* Native submit (not htmx): saves then downloads the rendered PDF.
              A download (not inline) so it works even when the browser's PDF
              viewer blanks. */}}
-      <button type="submit" class="alt"
+      <button type="submit" class="alt cl-export"{{ if .Placeholders }} disabled{{ end }}
               formaction="/ui/jobs/{{ .JobID }}/cover-letter.pdf"
               formmethod="post" formtarget="_blank">📄 Save as PDF</button>
-      <button type="button" class="small"
+      <button type="button" class="small cl-export"{{ if .Placeholders }} disabled{{ end }}
               onclick="navigator.clipboard.writeText(this.closest('form').querySelector('textarea').value).then(() => { this.textContent = 'copied ✓'; setTimeout(() => this.textContent = '📋 Copy', 1500); })">📋 Copy</button>
       <button type="button" class="small secondary"
               hx-post="/ui/jobs/{{ .JobID }}/cover-letter/draft"

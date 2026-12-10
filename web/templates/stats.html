@@ -21,7 +21,7 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
   .card { border: 1px solid #e3e3e3; border-radius: 6px; padding: .9rem 1rem 1rem; background: #fff; min-width: 0; }
   .card.full { grid-column: 1 / -1; }
-  .card h2 { font-size: 11px; color: var(--muted); margin: 0 0 .75rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .card h2 { font-size: 12px; color: var(--muted); margin: 0 0 .75rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 
   /* stat tiles */
@@ -29,7 +29,7 @@
   .tile { flex: 1 1 150px; border: 1px solid #e3e3e3; border-radius: 6px; padding: .7rem .9rem; }
   .tile .t-label { font-size: 12px; color: var(--ink-2); }
   .tile .t-value { font-size: 24px; font-weight: 600; margin-top: .1rem; }
-  .tile .t-note { font-size: 11.5px; color: var(--muted); margin-top: .1rem; }
+  .tile .t-note { font-size: 12px; color: var(--muted); margin-top: .1rem; }
 
   /* weekly grouped columns */
   .colchart { display: flex; align-items: stretch; gap: 8px; height: 190px; padding-top: 14px;
@@ -38,14 +38,14 @@
              border-bottom: 1px solid var(--baseline);
              background-image: linear-gradient(to top, var(--grid) 1px, transparent 1px);
              background-size: 100% 25%; background-position: 0 0; }
-  .cc-ymax { position: absolute; top: -14px; left: 0; font-size: 10.5px; color: var(--muted); }
+  .cc-ymax { position: absolute; top: -14px; left: 0; font-size: 12px; color: var(--muted); }
   .wk { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
   .wk .bars { display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 38px; height: 100%; justify-content: center; }
   .bar { width: 14px; max-width: 45%; border-radius: 4px 4px 0 0; }
   .bar.evals { background: var(--series-1); }
   .bar.matches { background: var(--series-2); }
-  .wk .lbl { position: absolute; top: 100%; margin-top: 3px; font-size: 10px; color: var(--muted); white-space: nowrap; }
-  .wk .direct { position: absolute; bottom: 100%; margin-bottom: 2px; font-size: 10.5px; color: #222; font-weight: 600; white-space: nowrap; }
+  .wk .lbl { position: absolute; top: 100%; margin-top: 3px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .wk .direct { position: absolute; bottom: 100%; margin-bottom: 2px; font-size: 12px; color: #222; font-weight: 600; white-space: nowrap; }
   .xaxis-pad { height: 20px; }
   .legend { display: flex; gap: 1rem; font-size: 12px; color: var(--ink-2); margin-top: 1.3rem; }
   .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
@@ -60,21 +60,21 @@
   .hbin .seg { flex: 1 1 0; max-width: 13px; border-radius: 3px 3px 0 0; }
   .hbin .seg-sr { background: #1c5cab; }
   .hbin .seg-rest { background: #86b6ef; }
-  .hbin .lbl { position: absolute; top: 100%; margin-top: 3px; font-size: 10px; color: var(--muted); white-space: nowrap; }
-  .hbin .direct { position: absolute; bottom: 100%; margin-bottom: 2px; font-size: 10.5px; font-weight: 600; color: #222; }
+  .hbin .lbl { position: absolute; top: 100%; margin-top: 3px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .hbin .direct { position: absolute; bottom: 100%; margin-bottom: 2px; font-size: 12px; font-weight: 600; color: #222; }
   .pctile { position: relative; height: 34px; margin: 26px 4px 0; }
   .pctile .track { position: absolute; top: 14px; left: 0; right: 0; height: 2px; background: var(--grid); border-radius: 1px; }
   .pctile .iqr { position: absolute; top: 12px; height: 6px; background: var(--series-1); opacity: .25; border-radius: 3px; }
   .pctile .mark { position: absolute; top: 8px; width: 2px; height: 14px; background: var(--series-1); }
-  .pctile .mlbl { position: absolute; top: -14px; transform: translateX(-50%); font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
-  .pctile .mval { position: absolute; top: 24px; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; color: #222; white-space: nowrap; }
+  .pctile .mlbl { position: absolute; top: -14px; transform: translateX(-50%); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .pctile .mval { position: absolute; top: 24px; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: #222; white-space: nowrap; }
   /* second line: tier medians on the same x-span */
   .tierline { position: relative; height: 32px; margin: 10px 4px 0; }
   .tierline .track { position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--grid); border-radius: 1px; }
   .tierline .mark { position: absolute; top: 0; width: 2px; height: 14px; }
   .tierline .mark.sr { background: #1c5cab; }
   .tierline .mark.rest { background: #86b6ef; }
-  .tierline .mval { position: absolute; top: 16px; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+  .tierline .mval { position: absolute; top: 16px; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; }
   .tierline .mark.sr .mval { color: #1c5cab; }
   .tierline .mark.rest .mval { color: #4a7dbd; }
 
@@ -106,12 +106,12 @@
   .rl-split .seg-rest { background: #86b6ef; border-radius: 3px; min-width: 2px; }
 
   details.tbl { margin-top: .7rem; }
-  details.tbl summary { font-size: 11.5px; color: #1a4ed8; cursor: pointer; user-select: none; }
+  details.tbl summary { font-size: 12px; color: #1a4ed8; cursor: pointer; user-select: none; }
   details.tbl table { border-collapse: collapse; font-size: 12px; margin-top: .4rem; }
   details.tbl th, details.tbl td { padding: .2rem .6rem .2rem 0; text-align: right; font-variant-numeric: tabular-nums; }
   details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
   details.tbl th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--grid); }
-  .empty { color: #999; font-size: 13px; padding: 1rem 0; }
+  .empty { color: #6b6b6b; font-size: 13px; padding: 1rem 0; }
 
   /* verdict filter chips — one row, scopes every match-derived section below */
   .chips { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: .9rem; font-size: 12px; }
@@ -207,7 +207,7 @@
         {{ if .SalarySrMedian }}<div class="mark sr" style="left:{{ .SrMedPos }}%"><span class="mval">{{ .SalarySrMedian }} sr</span></div>{{ end }}
         {{ if .SalaryRestMedian }}<div class="mark rest" style="left:{{ .RestMedPos }}%"><span class="mval">{{ .SalaryRestMedian }} other</span></div>{{ end }}
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:.6rem">
+      <div style="font-size:12px;color:var(--muted);margin-top:.6rem">
         <span style="display:inline-block;width:9px;height:9px;background:#1c5cab;border-radius:2px;vertical-align:-1px"></span> senior-tier{{ if .SalarySrMedian }} — median <b>{{ .SalarySrMedian }}</b> ({{ .Salary.SrN }}){{ end }} ·
         <span style="display:inline-block;width:9px;height:9px;background:#86b6ef;border-radius:2px;vertical-align:-1px"></span> other levels{{ if .SalaryRestMedian }} — median <b>{{ .SalaryRestMedian }}</b> ({{ .Salary.RestN }}){{ end }}.
         Yearly-normalized midpoints of the posted ranges (hourly ×2080). Range {{ .SalaryMin }}–{{ .SalaryMax }}; currencies mixed as posted (CAD/USD).
@@ -255,7 +255,7 @@
         </div>
         {{ end }}
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:.5rem">
+      <div style="font-size:12px;color:var(--muted);margin-top:.5rem">
         Seniority variants (senior / lead / staff / II…) fold into one family;
         <span style="display:inline-block;width:9px;height:9px;background:#1c5cab;border-radius:2px;vertical-align:-1px"></span> = senior-tier postings,
         <span style="display:inline-block;width:9px;height:9px;background:#86b6ef;border-radius:2px;vertical-align:-1px"></span> = other levels.
@@ -276,7 +276,7 @@
         </div>
         {{ end }}
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:.5rem">From the evaluator's "key gap" note per job — themes, not a strict ranking; your own stack can appear as contrast.</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:.5rem">From the evaluator's "key gap" note per job — themes, not a strict ranking; your own stack can appear as contrast.</div>
       {{ else }}<div class="empty">No gap notes.</div>{{ end }}
     </div>
 
@@ -302,7 +302,7 @@
         </div>
         {{ end }}
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:.6rem">
+      <div style="font-size:12px;color:var(--muted);margin-top:.6rem">
         Stages are cumulative — an interview also counts in screen. In process = screen/interview underway;
         awaiting reply = applied &lt; {{ .GhostDays }} days ago; ghosted = {{ .GhostDays }}+ days with no reply.
       </div>

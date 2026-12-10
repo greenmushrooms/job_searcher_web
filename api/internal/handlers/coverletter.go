@@ -3,6 +3,7 @@ package handlers
 import (
 	"context"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 
@@ -23,6 +24,27 @@ type coverLetterView struct {
 	UpdatedAt string
 	HasLetter bool   // a letter exists (saved or just drafted) → show the editor
 	Note      string // transient status line after a save or AI draft
+	// Placeholders are the AI draft's unfilled [bracketed] bits. While any
+	// remain the pane shows a warning and the PDF/Copy buttons are disabled.
+	Placeholders []string
+}
+
+// placeholderRe matches a [bracketed placeholder] the AI draft leaves for
+// personal content ("[reason for interest in Scotiabank]"). Single line, no
+// nested brackets. web/jobs.html mirrors it for the live check while typing.
+var placeholderRe = regexp.MustCompile(`\[[^\[\]\n]{1,200}\]`)
+
+// placeholders returns the distinct placeholders left in a letter, in order.
+func placeholders(body string) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, m := range placeholderRe.FindAllString(body, -1) {
+		if !seen[m] {
+			seen[m] = true
+			out = append(out, m)
+		}
+	}
+	return out
 }
 
 // CoverLetterFragment handles GET /ui/jobs/{id}/cover-letter — the saved
@@ -42,6 +64,7 @@ func (h *ResumeHandler) CoverLetterFragment(w http.ResponseWriter, r *http.Reque
 		view.Model = cl.Model
 		view.UpdatedAt = cl.UpdatedAt
 		view.HasLetter = true
+		view.Placeholders = placeholders(cl.Body)
 	}
 	h.Renderer.HTML(w, http.StatusOK, "cover_letter", view)
 }
@@ -84,8 +107,9 @@ func (h *ResumeHandler) SaveCoverLetter(w http.ResponseWriter, r *http.Request) 
 		Body:      saved.Body,
 		Model:     saved.Model,
 		UpdatedAt: saved.UpdatedAt,
-		HasLetter: true,
-		Note:      "Saved ✓",
+		HasLetter:    true,
+		Note:         "Saved ✓",
+		Placeholders: placeholders(saved.Body),
 	})
 }
 
@@ -119,6 +143,14 @@ func (h *ResumeHandler) CoverLetterPDF(w http.ResponseWriter, r *http.Request) {
 	}
 	if _, err := h.CoverLetters.Save(r.Context(), jobID, profile, body, ""); err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	// Saved above so no edits are lost, but no PDF while the draft still has
+	// [placeholders]: a letter went out with "[reason for interest in ...]" in it.
+	if ph := placeholders(body); len(ph) > 0 {
+		http.Error(w, "This cover letter still has placeholders to fill in: "+strings.Join(ph, ", ")+
+			"\n\nReplace each [bracketed] part with your own words, then export again. Your text was saved.",
+			http.StatusUnprocessableEntity)
 		return
 	}
 
@@ -216,8 +248,9 @@ func (h *ResumeHandler) DraftCoverLetter(w http.ResponseWriter, r *http.Request)
 		Profile:   profile,
 		Body:      result.Text,
 		Model:     result.Model,
-		HasLetter: true,
-		Note:      "AI draft — review, edit, then Save",
+		HasLetter:    true,
+		Note:         "AI draft — review, edit, then Save",
+		Placeholders: placeholders(result.Text),
 	})
 }
 
