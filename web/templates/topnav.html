@@ -10,6 +10,12 @@
   .topnav a:not(.tn-brand):hover { color: #1a4ed8; border-color: #c9d4f0; }
   .topnav a.active { background: #1a4ed8; color: #fff; font-weight: 600; }
   .topnav a.active:hover { color: #fff; border-color: transparent; }
+  /* "A+" larger-text mode for low vision: scales the whole page, remembered
+     per browser (localStorage "bigText"). Focus rings are always visible. */
+  html.big body { zoom: 1.25; }
+  .topnav .tn-big { margin-left: auto; background: #fff; color: #222; border: 1px solid #888; border-radius: 999px; padding: .2rem .7rem; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .topnav .tn-big[aria-pressed="true"] { background: #222; color: #fff; }
+  :focus-visible { outline: 3px solid #1a4ed8; outline-offset: 2px; }
 </style>
 <nav class="topnav">
   <a class="tn-brand" href="/">🔍 job searcher</a>
@@ -18,4 +24,7 @@
   <a href="/settings"{{ if eq . "settings" }} class="active"{{ end }}>Search settings</a>
   <a href="/resume/ingest"{{ if eq . "ingest" }} class="active"{{ end }}>Import résumé</a>
   <a href="/v4"{{ if eq . "difflab" }} class="active"{{ end }}>Diff lab</a>
+  <button type="button" class="tn-big" aria-pressed="false" title="Larger text (remembered on this device)"
+          onclick="var on=document.documentElement.classList.toggle('big');localStorage.setItem('bigText',on?'1':'');this.setAttribute('aria-pressed',on)">A+ larger text</button>
+  <script>if (localStorage.getItem('bigText')) { document.documentElement.classList.add('big'); document.currentScript.previousElementSibling.setAttribute('aria-pressed','true'); }</script>
 </nav>
